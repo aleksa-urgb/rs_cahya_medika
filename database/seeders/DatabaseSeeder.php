@@ -1,0 +1,253 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use App\Models\User;
+use App\Models\Indicator;
+use Illuminate\Support\Facades\Hash;
+
+class DatabaseSeeder extends Seeder
+{
+    public function run(): void
+    {
+        // ============================================================
+        // SEED USERS
+        // ============================================================
+        User::create([
+            'name'          => 'Super Administrator',
+            'email'         => 'superadmin@rsmutu.id',
+            'password'      => Hash::make('SuperAdmin@123'),
+            'role'          => 'superadmin',
+            'hospital_name' => 'Pusat',
+            'hospital_code' => 'PUSAT',
+            'is_active'     => true,
+        ]);
+
+        User::create([
+            'name'          => 'Admin RS Umum',
+            'email'         => 'admin@rsmutu.id',
+            'password'      => Hash::make('Admin@123456'),
+            'role'          => 'admin',
+            'hospital_name' => 'RS Umum Daerah Contoh',
+            'hospital_code' => 'RSUD-001',
+            'phone'         => '021-12345678',
+            'is_active'     => true,
+        ]);
+
+        User::create([
+            'name'          => 'Pengguna Umum',
+            'email'         => 'user@rsmutu.id',
+            'password'      => Hash::make('User@123456'),
+            'role'          => 'user',
+            'hospital_name' => 'RS Swasta Contoh',
+            'hospital_code' => 'RSS-001',
+            'is_active'     => true,
+        ]);
+
+        // ============================================================
+        // SEED 13 INDIKATOR MUTU NASIONAL
+        // ============================================================
+        $indicators = [
+            [
+                'code'              => 'KKT',
+                'sort_order'        => 1,
+                'name'              => 'Kepatuhan Kebersihan Tangan',
+                'short_name'        => 'Kebersihan Tangan',
+                'description'       => 'Mengukur kepatuhan seluruh petugas kesehatan dalam melakukan kebersihan tangan dengan prosedur yang benar sesuai 5 momen WHO (sebelum menyentuh pasien, sebelum prosedur aseptik, setelah terpapar cairan tubuh, setelah menyentuh pasien, setelah menyentuh lingkungan sekitar pasien).',
+                'formula'           => '(Jumlah tindakan kebersihan tangan yang dilakukan / Total peluang kebersihan tangan yang diobservasi) × 100%',
+                'numerator_label'   => 'Jumlah tindakan kebersihan tangan yang dilakukan (patuh)',
+                'denominator_label' => 'Total peluang kebersihan tangan yang diobservasi',
+                'unit'              => '%',
+                'target_value'      => 85,
+                'target_operator'   => '>=',
+                'target_label'      => '≥ 85%',
+                'category'          => 'Keselamatan Pasien',
+            ],
+            [
+                'code'              => 'APD',
+                'sort_order'        => 2,
+                'name'              => 'Kepatuhan Penggunaan Alat Pelindung Diri (APD)',
+                'short_name'        => 'Kepatuhan APD',
+                'description'       => 'Tingkat kepatuhan petugas kesehatan dalam menggunakan APD sesuai indikasi berdasarkan standar kewaspadaan transmisi penyakit. APD meliputi sarung tangan, masker, pelindung mata/wajah, gaun, sepatu pelindung.',
+                'formula'           => '(Jumlah petugas patuh menggunakan APD / Total petugas yang diobservasi menggunakan APD) × 100%',
+                'numerator_label'   => 'Jumlah petugas patuh menggunakan APD sesuai indikasi',
+                'denominator_label' => 'Total petugas yang diobservasi saat menggunakan APD',
+                'unit'              => '%',
+                'target_value'      => 100,
+                'target_operator'   => '>=',
+                'target_label'      => '100%',
+                'category'          => 'Keselamatan Pasien',
+            ],
+            [
+                'code'              => 'KIP',
+                'sort_order'        => 3,
+                'name'              => 'Kepatuhan Identifikasi Pasien',
+                'short_name'        => 'Identifikasi Pasien',
+                'description'       => 'Kepatuhan petugas dalam melakukan identifikasi pasien menggunakan minimal 2 identitas (nama lengkap + tanggal lahir atau nomor rekam medis) sesuai SPO. Termasuk kepatuhan pemasangan gelang identitas dan verifikasi identitas sebelum setiap tindakan.',
+                'formula'           => '(Jumlah pasien yang diidentifikasi benar / Total pasien yang diobservasi) × 100%',
+                'numerator_label'   => 'Jumlah pasien yang diidentifikasi secara benar dan lengkap',
+                'denominator_label' => 'Total pasien yang diobservasi proses identifikasinya',
+                'unit'              => '%',
+                'target_value'      => 100,
+                'target_operator'   => '>=',
+                'target_label'      => '100%',
+                'category'          => 'Keselamatan Pasien',
+            ],
+            [
+                'code'              => 'SCE',
+                'sort_order'        => 4,
+                'name'              => 'Waktu Tanggap Operasi Seksio Sesarea Emergensi',
+                'short_name'        => 'Waktu Tanggap SC Emergensi',
+                'description'       => 'Persentase kasus seksio sesarea emergensi (kategori I/cito) yang dapat dimulai operasinya (insisi pertama) dalam waktu ≤30 menit sejak keputusan operasi dibuat oleh dokter penanggungjawab. Mengukur kecepatan respons tim bedah dan anestesi.',
+                'formula'           => '(Jumlah kasus SC emergensi dengan waktu tanggap ≤30 menit / Total kasus SC emergensi) × 100%',
+                'numerator_label'   => 'Jumlah kasus SC emergensi dengan waktu tanggap ≤30 menit (keputusan - insisi)',
+                'denominator_label' => 'Total seluruh kasus seksio sesarea emergensi dalam periode',
+                'unit'              => '%',
+                'target_value'      => 80,
+                'target_operator'   => '>=',
+                'target_label'      => '≥ 80%',
+                'category'          => 'Klinis',
+            ],
+            [
+                'code'              => 'WTJ',
+                'sort_order'        => 5,
+                'name'              => 'Waktu Tunggu Rawat Jalan',
+                'short_name'        => 'Waktu Tunggu RJ',
+                'description'       => 'Persentase pasien rawat jalan yang dilayani (bertemu dokter) dalam waktu ≤60 menit sejak pasien terdaftar di poliklinik. Waktu dihitung dari selesai pendaftaran hingga pasien diperiksa dokter.',
+                'formula'           => '(Jumlah pasien rawat jalan yang dilayani ≤60 menit / Total pasien rawat jalan) × 100%',
+                'numerator_label'   => 'Jumlah pasien rawat jalan yang dilayani dalam waktu ≤60 menit',
+                'denominator_label' => 'Total seluruh pasien rawat jalan dalam periode yang sama',
+                'unit'              => '%',
+                'target_value'      => 80,
+                'target_operator'   => '>=',
+                'target_label'      => '≥ 80%',
+                'category'          => 'Pelayanan',
+            ],
+            [
+                'code'              => 'POE',
+                'sort_order'        => 6,
+                'name'              => 'Penundaan Operasi Elektif',
+                'short_name'        => 'Penundaan Operasi Elektif',
+                'description'       => 'Persentase operasi elektif (terencana) yang mengalami penundaan dari jadwal semula melebihi 1 jam. Operasi dianggap tertunda apabila waktu mulai operasi aktual melebihi waktu yang dijadwalkan lebih dari 60 menit.',
+                'formula'           => '(Jumlah operasi elektif yang ditunda >1 jam / Total operasi elektif terjadwal) × 100%',
+                'numerator_label'   => 'Jumlah operasi elektif yang mengalami penundaan lebih dari 1 jam dari jadwal',
+                'denominator_label' => 'Total operasi elektif yang dijadwalkan dalam periode',
+                'unit'              => '%',
+                'target_value'      => 5,
+                'target_operator'   => '<=',
+                'target_label'      => '≤ 5%',
+                'category'          => 'Pelayanan',
+            ],
+            [
+                'code'              => 'KVD',
+                'sort_order'        => 7,
+                'name'              => 'Kepatuhan Waktu Visite Dokter',
+                'short_name'        => 'Waktu Visite Dokter',
+                'description'       => 'Kepatuhan dokter spesialis penanggung jawab pasien dalam melakukan visite kepada pasien rawat inap dalam rentang waktu yang ditetapkan yaitu pukul 06.00 - 14.00 WIB setiap hari kerja. Visite diluar jam tersebut tidak dihitung sebagai patuh.',
+                'formula'           => '(Jumlah visite dokter pada jam 06.00-14.00 / Total seluruh visite dokter) × 100%',
+                'numerator_label'   => 'Jumlah pasien yang mendapat visite dokter antara pukul 06.00 - 14.00',
+                'denominator_label' => 'Total seluruh visite dokter pada pasien rawat inap dalam periode',
+                'unit'              => '%',
+                'target_value'      => 80,
+                'target_operator'   => '>=',
+                'target_label'      => '≥ 80%',
+                'category'          => 'Klinis',
+            ],
+            [
+                'code'              => 'HKL',
+                'sort_order'        => 8,
+                'name'              => 'Pelaporan Hasil Kritis Laboratorium',
+                'short_name'        => 'Hasil Kritis Lab',
+                'description'       => 'Persentase hasil pemeriksaan laboratorium yang termasuk kategori kritis (critical values) yang dilaporkan kepada dokter penanggungjawab pasien (DPJP) dalam waktu ≤30 menit sejak hasil selesai dibaca oleh petugas laboratorium.',
+                'formula'           => '(Jumlah hasil kritis lab dilaporkan ≤30 menit / Total hasil kritis lab) × 100%',
+                'numerator_label'   => 'Jumlah hasil kritis laboratorium yang dilaporkan ke DPJP ≤30 menit',
+                'denominator_label' => 'Total seluruh hasil kritis laboratorium dalam periode',
+                'unit'              => '%',
+                'target_value'      => 100,
+                'target_operator'   => '>=',
+                'target_label'      => '100%',
+                'category'          => 'Klinis',
+            ],
+            [
+                'code'              => 'CFN',
+                'sort_order'        => 9,
+                'name'              => 'Kepatuhan Penggunaan Formularium Nasional (Fornas)',
+                'short_name'        => 'Kepatuhan Fornas',
+                'description'       => 'Kepatuhan dokter dalam meresepkan obat yang tercantum dalam Formularium Nasional (Fornas) bagi peserta BPJS Kesehatan. Dilaksanakan di unit rawat jalan, rawat inap, dan IGD untuk semua pasien Jaminan Kesehatan Nasional (JKN).',
+                'formula'           => '(Jumlah resep obat sesuai Fornas / Total resep obat pasien JKN) × 100%',
+                'numerator_label'   => 'Jumlah item resep/R/ yang menggunakan obat sesuai Formularium Nasional',
+                'denominator_label' => 'Total seluruh item resep/R/ pasien peserta JKN dalam periode',
+                'unit'              => '%',
+                'target_value'      => 80,
+                'target_operator'   => '>=',
+                'target_label'      => '≥ 80%',
+                'category'          => 'Klinis',
+            ],
+            [
+                'code'              => 'CCP',
+                'sort_order'        => 10,
+                'name'              => 'Kepatuhan Terhadap Alur Klinis (Clinical Pathway)',
+                'short_name'        => 'Clinical Pathway',
+                'description'       => 'Persentase kasus penyakit/diagnosis yang termasuk dalam prioritas clinical pathway rumah sakit yang pelayanannya sesuai dengan standar alur klinis yang telah ditetapkan. Mencakup ketepatan diagnosis, tindakan, obat, dan lama perawatan sesuai CP.',
+                'formula'           => '(Jumlah kasus yang dilayani sesuai clinical pathway / Total kasus yang masuk kriteria clinical pathway) × 100%',
+                'numerator_label'   => 'Jumlah kasus yang pelayanannya sesuai (≥90%) dengan alur clinical pathway',
+                'denominator_label' => 'Total kasus yang masuk dalam kriteria clinical pathway yang ditetapkan',
+                'unit'              => '%',
+                'target_value'      => 80,
+                'target_operator'   => '>=',
+                'target_label'      => '≥ 80%',
+                'category'          => 'Klinis',
+            ],
+            [
+                'code'              => 'PPJ',
+                'sort_order'        => 11,
+                'name'              => 'Kepatuhan Upaya Pencegahan Risiko Pasien Jatuh',
+                'short_name'        => 'Pencegahan Jatuh',
+                'description'       => 'Kepatuhan petugas dalam melakukan asesmen risiko jatuh menggunakan skala yang standar (Morse Fall Scale untuk dewasa, Humpty Dumpty untuk anak) serta melaksanakan tindakan pencegahan sesuai tingkat risiko pada seluruh pasien rawat inap.',
+                'formula'           => '(Jumlah pasien rawat inap yang mendapat asesmen dan tindakan pencegahan jatuh sesuai SPO / Total pasien rawat inap yang diobservasi) × 100%',
+                'numerator_label'   => 'Jumlah pasien rawat inap dengan asesmen jatuh lengkap + intervensi sesuai risiko',
+                'denominator_label' => 'Total seluruh pasien rawat inap yang diobservasi dalam periode',
+                'unit'              => '%',
+                'target_value'      => 100,
+                'target_operator'   => '>=',
+                'target_label'      => '100%',
+                'category'          => 'Keselamatan Pasien',
+            ],
+            [
+                'code'              => 'KTK',
+                'sort_order'        => 12,
+                'name'              => 'Kecepatan Waktu Tanggap Komplain',
+                'short_name'        => 'Waktu Tanggap Komplain',
+                'description'       => 'Kecepatan rumah sakit dalam merespons dan menangani keluhan pasien/keluarga sesuai kategori tingkat risiko komplain (merah ≤1x24 jam, kuning ≤3x24 jam, hijau ≤7 hari). Respons mencakup verifikasi komplain, klarifikasi, dan penyampaian solusi.',
+                'formula'           => '(Jumlah komplain yang direspons sesuai standar waktu / Total komplain yang diterima) × 100%',
+                'numerator_label'   => 'Jumlah komplain yang ditangani/direspons sesuai standar waktu per kategori',
+                'denominator_label' => 'Total seluruh komplain yang diterima dalam periode',
+                'unit'              => '%',
+                'target_value'      => 80,
+                'target_operator'   => '>=',
+                'target_label'      => '≥ 80%',
+                'category'          => 'Pelayanan',
+            ],
+            [
+                'code'              => 'KPP',
+                'sort_order'        => 13,
+                'name'              => 'Kepuasan Pasien',
+                'short_name'        => 'Kepuasan Pasien',
+                'description'       => 'Tingkat kepuasan pasien terhadap pelayanan rumah sakit yang diukur menggunakan kuesioner kepuasan berstandar. Indeks dihitung dari rata-rata skor jawaban pasien pada seluruh dimensi pelayanan (tangibles, reliability, responsiveness, assurance, empathy) dalam skala 0-100.',
+                'formula'           => '(Total skor kepuasan seluruh responden / (Total responden × skor maksimal)) × 100%',
+                'numerator_label'   => 'Total skor kumulatif kepuasan dari seluruh responden survei',
+                'denominator_label' => 'Jumlah total responden × skor maksimal per responden',
+                'unit'              => '%',
+                'target_value'      => 76.61,
+                'target_operator'   => '>=',
+                'target_label'      => '≥ 76,61%',
+                'category'          => 'Kepuasan',
+            ],
+        ];
+
+        foreach ($indicators as $indicator) {
+            Indicator::create($indicator);
+        }
+    }
+}
